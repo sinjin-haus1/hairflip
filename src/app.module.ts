@@ -11,6 +11,7 @@ import { AccountsModule } from './accounts/accounts.module';
 import { TemplatesModule } from './templates/templates.module';
 import { VideoGeneratorModule } from './video-generator/video-generator.module';
 import { AuthModule } from './auth/auth.module';
+import { CloudinaryModule } from './cloudinary/cloudinary.module';
 
 @Module({
   imports: [

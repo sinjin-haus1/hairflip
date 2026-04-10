@@ -1,12 +1,16 @@
 {
   "name": "hairflip",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "AI-powered hair transformation video generator",
+  "main": "dist/main.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "nest build",
+    "start": "nest start",
+    "start:dev": "nest start --watch",
+    "start:prod": "node dist/main",
+    "test": "echo \"No tests yet\" && exit 0"
   },
-  "keywords": [],
+  "keywords": ["hair", "ai", "video", "tiktok", "instagram", "nestjs"],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
@@ -36,6 +40,7 @@
     "rxjs": "^7.8.2"
   },
   "devDependencies": {
+    "@nestjs/cli": "^11.0.19",
     "@types/express": "^5.0.6",
     "@types/node": "^25.6.0",
     "ts-node": "^10.9.2",

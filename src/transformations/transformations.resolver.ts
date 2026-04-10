@@ -15,9 +15,18 @@ export class TransformationsResolver {
   async createTransformation(
     @Args('stylistId') stylistId: string,
     @Args('clientName') clientName: string,
-    @Args('beforeImageUrl') beforeImageUrl: string,
-    @Args('afterImageUrl') afterImageUrl: string,
+    @Args('beforeImageUrl', { nullable: true }) beforeImageUrl?: string,
+    @Args('afterImageUrl', { nullable: true }) afterImageUrl?: string,
+    @Args('beforeImageBase64', { nullable: true }) beforeImageBase64?: string,
+    @Args('afterImageBase64', { nullable: true }) afterImageBase64?: string,
   ): Promise<Transformation> {
-    return this.transformationsService.create(stylistId, clientName, beforeImageUrl, afterImageUrl);
+    return this.transformationsService.create({
+      stylistId,
+      clientName,
+      beforeImageUrl,
+      afterImageUrl,
+      beforeImageBase64,
+      afterImageBase64,
+    });
   }
 }
