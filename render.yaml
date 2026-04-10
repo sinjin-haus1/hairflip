@@ -1,0 +1,70 @@
+# HairFlip Backend — Render Blueprint
+# Deploy: render-blueprints create
+# Docs: https://render.com/docs/blueprint-spec
+
+services:
+  # Backend API
+  - type: web
+    name: hairflip-api
+    env: node
+    region: oregon
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm run start:prod
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: TIKTOK_ACCESS_TOKEN
+        sync: false
+      - key: INSTAGRAM_USER_ID
+        sync: false
+      - key: INSTAGRAM_ACCESS_TOKEN
+        sync: false
+      - key: YOUTUBE_ACCESS_TOKEN
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+
+  # Frontend (static SSR)
+  - type: web
+    name: hairflip-web
+    env: node
+    region: oregon
+    plan: starter
+    buildCommand: cd frontend && npm install && npm run build
+    staticPublishPath: frontend/out
+    headers:
+      - path: /_next/static/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+    routes:
+      - type: rewrite
+        source: /api/:path*
+        destination: https://hairflip-api.onrender.com/:path*
+    envVars:
+      - key: NEXT_PUBLIC_GRAPHQL_URL
+        fromService:
+          type: web
+          name: hairflip-api
+          envVarKey: RENDER_EXTERNAL_URL
+          default: https://hairflip-api.onrender.com/graphql
+      - key: NEXT_PUBLIC_APP_URL
+        fromService:
+          type: web
+          name: hairflip-web
+          envVarKey: RENDER_EXTERNAL_URL
+          default: https://hairflip.onrender.com
